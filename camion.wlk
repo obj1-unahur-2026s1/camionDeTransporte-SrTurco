@@ -39,4 +39,12 @@ object camion {
             self.elementosPeligrosos(peligrosidad).isEmpty()
         )
     }
+    method tieneUnaCosaEntreValores(minimo,maximo){
+        return(
+            cosasCargadas.any{cosa => cosa.peso().between(minimo, maximo)}
+        )
+    }
+    method cosaMasPesada(){
+        return(cosasCargadas.max({cosa => cosa.peso()}))
+    }
 }
